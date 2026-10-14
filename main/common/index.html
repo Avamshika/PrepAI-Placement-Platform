@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepAI - AI Placement Preparation Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Decorative Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="navbar-container">
+                <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <span>Prep</span><span class="gradient-text">AI</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#features" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="#statistics" class="nav-link">Statistics</a></li>
+                    <li class="nav-item"><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="../login/login.html" class="btn btn-secondary nav-login">Log In</a>
+                <a href="../signup/signup.html" class="btn btn-primary nav-cta">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                <div class="dashboard-menu">
+                    <button class="dashboard-toggle" id="dashboardToggle" type="button" aria-expanded="false">Dashboard <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dashboard-dropdown" id="dashboardDropdown">
+                        <a href="../details/details.html">Profile</a>
+                        <button id="logoutButton" type="button">Log out</button>
+                    </div>
+                </div>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-container">
+            <div class="hero-badge animate-fade-in">
+                <span class="badge-icon"><i class="fa-solid fa-sparkles"></i></span>
+                <span class="badge-text">Your focused placement workspace</span>
+            </div>
+            
+            <h1 class="hero-title animate-fade-in-up">
+                Make your next career move <br>
+                <span class="gradient-text">one focused day</span> at a time.
+            </h1>
+            <p class="hero-subtitle animate-fade-in-up delay-1">
+                Build a study plan around your goals, practice interviews, compare your resume with real job descriptions, and keep useful notes in one calm workspace.
+            </p>
+            
+            <div class="hero-ctas animate-fade-in-up delay-2">
+                <a href="../details/details.html" class="btn btn-primary btn-lg glow-button">Build my study plan <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#features" class="btn btn-secondary btn-lg"><i class="fa-solid fa-play"></i> Explore Features</a>
+            </div>
+
+            <!-- Hero Visual (Interactive Glassmorphic Dashboard Preview) -->
+            <div class="hero-visual-wrapper animate-fade-in-up delay-3">
+                <div class="hero-visual">
+                    <div class="dashboard-header">
+                        <div class="window-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="window-title">PrepAI workspace preview</div>
+                        <div class="window-status"><span class="pulse-indicator"></span> Example data</div>
+                    </div>
+                    <div class="dashboard-content">
+                        <!-- Left Sidebar / Stats Widget -->
+                        <div class="dash-panel dash-left">
+                            <div class="dash-card profile-card">
+                                <div class="avatar-group">
+                                    <div class="avatar-placeholder">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Swathi</h4>
+                                        <p>Software Engineer Path</p>
+                                    </div>
+                                </div>
+                                <div class="readiness-meter">
+                                    <div class="meter-info">
+                                        <span>Placement Readiness</span>
+                                        <span class="meter-val">87%</span>
+                                    </div>
+                                    <div class="meter-bar">
+                                        <div class="meter-progress" style="width: 87%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dash-card company-card">
+                                <h5>Target Company Focus</h5>
+                                <div class="company-logos">
+                                    <div class="company-logo" title="Google"><i class="fa-brands fa-google"></i></div>
+                                    <div class="company-logo" title="Microsoft"><i class="fa-brands fa-microsoft"></i></div>
+                                    <div class="company-logo" title="Amazon"><i class="fa-brands fa-amazon"></i></div>
+                                    <div class="company-logo" title="Meta"><i class="fa-brands fa-meta"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Roadmap Progress Graph -->
+                        <div class="dash-panel dash-center">
+                            <div class="dash-card roadmap-progress">
+                                <div class="card-header-flex">
+                                    <h4>Your AI Roadmap Milestone</h4>
+                                    <span class="badge-cyan">Active</span>
+                                </div>
+                                <div class="roadmap-steps">
+                                    <div class="step completed">
+                                        <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                                        <div class="step-details">
+                                            <h6>Data Structures</h6>
+                                            <p>Trees & Graphs</p>
+                                        </div>
+                                    </div>
+                                    <div class="step active">
+                                        <div class="step-circle"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                                        <div class="step-details">
+                                            <h6>System Design</h6>
+                                            <p>Scalability & Caching</p>
+                                        </div>
+                                    </div>
+                                    <div class="step locked">
+                                        <div class="step-circle"><i class="fa-solid fa-lock"></i></div>
+                                        <div class="step-details">
+                                            <h6>Interview practice</h6>
+                                            <p>Full-Loop Simulation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Insights Widget -->
+                        <div class="dash-panel dash-right">
+                            <div class="dash-card insights-card">
+                                <h4>A study nudge</h4>
+                                <div class="ai-chat-bubble">
+                                    <i class="fa-solid fa-robot ai-avatar"></i>
+                                    <p>"A steady routine beats a last-minute sprint. Choose one topic, practice it, and note what you learned."</p>
+                                </div>
+                                <div class="resume-score-widget">
+                                    <div class="score-circle">
+                                        <svg viewBox="0 0 36 36" class="circular-chart">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path class="circle" stroke-dasharray="82, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <text x="18" y="20.35" class="percentage">82</text>
+                                        </svg>
+                                        <div class="score-label">ATS Score</div>
+                                    </div>
+                                    <div class="score-actions">
+                                        <span class="score-status"><i class="fa-solid fa-circle-check text-green"></i> Optimised</span>
+                                        <a href="../resume/resume.html" class="btn-text">Open resume studio <i class="fa-solid fa-angle-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header scroll-trigger">
+                <h2 class="section-title">Engineered for Your <span class="gradient-text">Placement Victory</span></h2>
+                <p class="section-subtitle">
+                    Use practical, focused tools that turn your current profile into clear next steps.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1: Personalized Roadmaps -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-cyan">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="feature-title">Personalized study roadmap</h3>
+                    <p class="feature-text">
+                        Turn your goal, target company, skill ratings, and daily study time into a practical week-by-week plan.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../roadmap/roadmap.html" class="feature-link">Explore Roadmap Tool <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feature 2: AI Resume Optimizer -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-purple">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <h3 class="feature-title">ATS Resume Studio</h3>
+                    <p class="feature-text">
+                        Compare resume text with a job description, find missing terms, and review straightforward readability suggestions.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../resume/resume.html" class="feature-link">Open resume studio <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Simulated AI Interviews -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-blue">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="feature-title">Interview practice room</h3>
+                    <p class="feature-text">
+                        Work through technical and behavioral prompts, then review a clear checklist for structure, reasoning, and next steps.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../interview/interview.html" class="feature-link">Start a practice round <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Predictive Placement Analytics -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-pink">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Placement readiness calculator</h3>
+                    <p class="feature-text">
+                        Review a rough profile score and use practical suggestions to decide which preparation area to strengthen next.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../placement/placement.html" class="feature-link">Run Placement Predictor <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feature 5: Daily Coding Arena -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-orange">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="feature-title">200-question DSA library</h3>
+                    <p class="feature-text">
+                        Start with daily picks, then filter 200 questions by topic, company tag, and difficulty. Draft and run JavaScript here, or choose another practice site.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../dsaTracker/library.html" class="feature-link">Open the DSA practice library <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Feature 6: Smart Study Notes -->
+                <div class="feature-card scroll-trigger">
+                    <div class="feature-icon glow-green">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="feature-title">Study library</h3>
+                    <p class="feature-text">
+                        Search concise notes across DSA, core computer science, interviews, and career preparation. Save guides and check your understanding.
+                    </p>
+                    <div class="feature-link-wrapper">
+                        <a href="../knowledge/knowledge.html" class="feature-link">Explore study guides <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics-section" id="statistics">
+        <div class="section-container">
+            <div class="statistics-wrapper scroll-trigger">
+                <div class="section-header text-center">
+                    <h2 class="section-title">A toolkit for <span class="gradient-text">steady progress</span></h2>
+                    <p class="section-subtitle">A practical set of tools for your placement preparation routine.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number gradient-text" data-target="8" data-suffix=" weeks" data-final="6–10 weeks">6–10 weeks</div>
+                        <div class="stat-label">Personalized study cycles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number gradient-text" data-target="10" data-suffix=" guides" data-final="10 guides">10 guides</div>
+                        <div class="stat-label">Curated study notes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number gradient-text" data-target="3" data-suffix=" tools" data-final="3 tools">3 tools</div>
+                        <div class="stat-label">Practice workspaces</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number gradient-text" data-target="4" data-suffix=" signals" data-final="4 signals">4 signals</div>
+                        <div class="stat-label">Profile areas in your plan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learner reviews -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header scroll-trigger">
+                <h2 class="section-title">Learner reviews</h2>
+                <p class="section-subtitle">Share what is useful, what needs work, and help shape the next study session.</p>
+            </div>
+            <div class="review-layout">
+                <form class="tool-panel" id="reviewForm">
+                    <div class="tool-panel__head"><h2>Leave a review</h2></div>
+                    <div class="tool-panel__body">
+                        <div class="tool-field"><label for="reviewName">Name</label><input id="reviewName" maxlength="50" required placeholder="Your name"></div>
+                        <fieldset class="tool-field" style="border:0;padding:0;margin:0 0 16px"><legend class="tool-label">Your rating</legend><div class="rating-stars" role="radiogroup" aria-label="Choose a rating">
+                            <input id="rating5" type="radio" name="rating" value="5" required><label for="rating5" aria-label="5 stars">★</label>
+                            <input id="rating4" type="radio" name="rating" value="4"><label for="rating4" aria-label="4 stars">★</label>
+                            <input id="rating3" type="radio" name="rating" value="3"><label for="rating3" aria-label="3 stars">★</label>
+                            <input id="rating2" type="radio" name="rating" value="2"><label for="rating2" aria-label="2 stars">★</label>
+                            <input id="rating1" type="radio" name="rating" value="1"><label for="rating1" aria-label="1 star">★</label>
+                        </div></fieldset>
+                        <div class="tool-field"><label for="reviewText">What should other learners know?</label><textarea id="reviewText" maxlength="500" required placeholder="Tell us what helped or what could be better."></textarea></div>
+                        <button class="tool-button" type="submit">Post review</button><p id="reviewStatus" class="tool-status" aria-live="polite"></p>
+                    </div>
+                </form>
+                <section class="tool-panel" aria-labelledby="communityReviewsTitle">
+                    <div class="tool-panel__head"><h2 id="communityReviewsTitle">Community feedback</h2><p id="reviewSummary" class="tool-hint">No ratings yet</p></div>
+                    <div id="reviewList" class="tool-panel__body review-list" aria-live="polite"></div>
+                </section>
+            </div>
+        </div>
+    </section>
+ <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-container">
+            <div class="section-header scroll-trigger">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about PrepAI capabilities and pricing models.</p>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item scroll-trigger">
+                    <button class="faq-question">
+                        <span>How does the resume comparison work?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The resume studio reads a file in your browser, compares its text with a job description, and reports keyword coverage plus a few basic readability checks. It is a local heuristic, not an employer ATS or an AI hiring prediction.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-trigger">
+                    <button class="faq-question">
+                        <span>How does interview practice work?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Choose a behavioral, technical, or mixed round and answer five prompts. You receive a local checklist for answer structure and reasoning. This version does not record audio or connect to a conversational AI model.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-trigger">
+                    <button class="faq-question">
+                        <span>Can I cancel or change my plan anytime?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, absolutely. You can easily upgrade, downgrade, or cancel your Pro or Elite subscription plan directly from your accounts billing dashboard at any time. If you cancel, your premium features will remain completely active until your billing cycle ends.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-trigger">
+                    <button class="faq-question">
+                        <span>How accurate are the Placement Predictive Analytics?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The placement predictor is an educational estimate based on the profile values you enter. It is not trained on verified alumni outcomes and should not be treated as an employment or salary prediction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Footer Call To Action Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-wrapper scroll-trigger">
+                <div class="cta-inner">
+                    <h2 class="cta-title">Ready to Stand Out in the Hiring Pipeline?</h2>
+                    <p class="cta-subtitle">Empower your coding skills and resume readiness. Get hired by premium global companies in less than 3 months.</p>
+                    <div class="cta-actions">
+                        <a href="../signup/signup.html" class="btn btn-primary btn-lg glow-button">Start Preparing For Free <i class="fa-solid fa-sparkles"></i></a>
+                    </div>
+                    <div class="cta-footer-info">
+                        <span><i class="fa-solid fa-circle-check text-cyan"></i> No credit card required</span>
+                        <span><i class="fa-solid fa-circle-check text-cyan"></i> Instant setup in 1 minute</span>
+                        <span><i class="fa-solid fa-circle-check text-cyan"></i> Free Lifetime roadmap starter</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <!-- Footer About Column -->
+                <div class="footer-col footer-about">
+                    <a href="#" class="footer-logo">
+                        <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                        <span>Prep</span><span class="gradient-text">AI</span>
+                    </a>
+                    <p class="footer-desc">
+                        Democratizing elite placement preparation through state-of-the-art predictive models, conversational mock simulations, and hyper-personalized learning roadmaps.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Column 1: Product -->
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="../roadmap/roadmap.html">AI Roadmaps</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="../interview/interview.html">Interview practice</a></li>
+                        <li><a href="../resume/resume.html">Resume studio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 2: Resources -->
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="../datainsights/datasetInsights.html">Dataset Analytics</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#features">Demo Walkthrough</a></li>
+                        <li><a href="../knowledge/knowledge.html">Study library</a></li>
+                        <li><a href="#testimonials">Learner reviews</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Legal -->
+                <div class="footer-col">
+                    <h4>Company & Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Partner Network</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Security Integrity</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 PrepAI. Built for thoughtful, consistent placement preparation.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Security Guidelines</a>
+                    <span>&bull;</span>
+                    <a href="#">System Status</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-init.js"></script>
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>

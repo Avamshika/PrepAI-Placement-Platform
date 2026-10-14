@@ -3,13 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrepAI - DSA Tracker</title>
+    <title>DSA Progress | PrepAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../tools/tool.css">
     <link rel="stylesheet" href="dsaTracker.css">
 </head>
 <body>
 
+    <header class="tool-topbar">
+        <a class="tool-brand" href="../common/index.html">Prep<span>AI</span></a>
+        <nav aria-label="Main navigation"><a href="../roadmap/roadmap.html">Roadmap</a><a href="library.html">DSA practice</a><a href="dsaTracker.html" aria-current="page">Progress</a></nav>
+    </header>
+
     <div class="container">
-        <h1>💻 DSA Progress Tracker</h1>
+        <p class="tracker-eyebrow">Your practice / DSA progress</p>
+        <h1>Keep your practice visible.</h1>
+        <p class="tracker-intro">Track your solved totals here, or <a href="library.html">open the question library</a> to work through today's problems.</p>
 
         <div class="stats">
             <div class="card">
@@ -32,6 +43,7 @@
         </div>
 
         <button id="saveBtn">Save Progress</button>
+        <p id="saveStatus" class="tracker-status" aria-live="polite"></p>
 
         <div class="topic-section">
             <h2>📚 Topic-wise Progress</h2>

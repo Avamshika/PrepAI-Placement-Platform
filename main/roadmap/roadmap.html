@@ -3,120 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrepAI - AI Roadmap Generator</title>
-
-    <link rel="stylesheet" href="roadmap.css">
-
+    <title>Your Personalized Roadmap | PrepAI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roadmap.css">
 </head>
-
 <body>
+    <header>
+        <div class="logo">
+            Prep<span>AI</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="../common/index.html">Home</a></li>
+                <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+                <li><a href="../details/details.html">Edit profile</a></li>
+                <li><a href="../knowledge/knowledge.html">Study library</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div class="container">
-
-    <div class="roadmap-card">
-
-        <h1>🚀 AI Roadmap Generator</h1>
-        <p>Create your personalized placement roadmap.</p>
-
-        <form id="roadmapForm">
-
-            <div class="input-group">
-                <label>Current Year</label>
-
-                <select id="year" required>
-                    <option value="">Select Year</option>
-                    <option>1st Year</option>
-                    <option>2nd Year</option>
-                    <option>3rd Year</option>
-                    <option>4th Year</option>
-                </select>
+    <main class="roadmap-container">
+        <section class="welcome-card">
+            <h1>
+                Your Personalized Placement Roadmap 🚀
+            </h1>
+            <p>
+                Based on your profile, PrepAI has organized a preparation plan around your goals and available time.
+            </p>
+        </section>
+        <section class="roadmap-card daily-practice-card" aria-labelledby="dailyPracticeTitle">
+            <div class="daily-practice-heading">
+                <div><p class="summary-label">A focused coding habit</p><h2 id="dailyPracticeTitle">Today's DSA questions</h2></div>
+                <a href="../dsaTracker/library.html">Browse all 200 questions</a>
             </div>
+            <p id="dailyPracticeHint" class="summary-text">Loading questions matched to your current roadmap focus...</p>
+            <div id="dailyQuestionsRoadmap" class="daily-practice-list" aria-live="polite"></div>
+        </section>
+        <section class="progress-card">
+                <h2>Profile readiness</h2>
 
-            <div class="input-group">
-                <label>Dream Company</label>
+            <h1 id="score">
+                0/100
+            </h1>
 
-                <select id="company" required>
-                    <option value="">Select Company</option>
-                    <option>Google</option>
-                    <option>Microsoft</option>
-                    <option>Amazon</option>
-                    <option>Adobe</option>
-                    <option>Oracle</option>
-                    <option>Flipkart</option>
-                    <option>TCS</option>
-                    <option>Infosys</option>
-                    <option>Wipro</option>
-                </select>
-            </div>
+                <p id="scoreMessage"></p>
 
-            <div class="input-group">
-                <label>Current DSA Level</label>
+        </section>
 
-                <select id="level" required>
-                    <option value="">Select Level</option>
-                    <option>Beginner</option>
-                    <option>Intermediate</option>
-                    <option>Advanced</option>
-                </select>
-            </div>
+        <section class="progress-card">
 
-            <div class="input-group">
-                <label>Study Hours / Day</label>
+            <h2>
+                    Your strengths
+            </h2>
 
-                <input
-                    type="number"
-                    id="hours"
-                    placeholder="Example : 3"
-                    min="1"
-                    max="15"
-                    required>
-            </div>
+            <ul id="strengths"></ul>
 
-            <button type="submit" class="generate-btn">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                Generate AI Roadmap
-            </button>
+        </section>
 
-        </form>
+        <section class="progress-card">
 
-    </div>
+            <h2>
+                Areas to improve
+            </h2>
 
-    <div class="result-card">
+            <ul id="weaknesses"></ul>
 
-        <h2>Your Personalized Roadmap</h2>
+        </section>
 
-        <div id="roadmapResult">
+        <section class="roadmap-card">
 
-            <p class="placeholder">
-                Fill the form and generate your roadmap.
+            <h2>
+                Personalized Roadmap
+            </h2>
+
+            <div id="roadmap"></div>
+
+        </section>
+
+        <section class="progress-card">
+
+            <h2>
+                Progress
+            </h2>
+
+            <progress
+                id="progressBar"
+                value="0"
+                max="100">
+            </progress>
+
+            <p id="progressText">
+                0% Completed
             </p>
 
-        </div>
+        </section>
 
-        <div class="progress-section">
+        <section class="buttons">
 
-            <h3>Overall Progress</h3>
+            <a href="../common/index.html">
+                <button>
+                    ← Back
+                </button>
+            </a>
 
-            <div class="progress-bar">
+            <button id="startBtn">
+                Start Progress
+            </button>
 
-                <div id="progressFill"></div>
+            <button id="resetBtn">
+                Reset Progress
+            </button>
 
-            </div>
+            <button id="download">
+                Download PDF
+            </button>
 
-            <p id="progressText">0% Completed</p>
+        </section>
 
-        </div>
+        <section class="roadmap-card">
 
-    </div>
+            <h2>
+                Recommended Resources
+            </h2>
 
-</div>
+            <div id="resources"></div>
 
-<script src="js/roadmap.js"></script>
+        </section>
+
+    </main>
+
+    <script src="roadmap.js"></script>
 
 </body>
 </html>

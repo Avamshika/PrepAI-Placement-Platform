@@ -1,75 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrepAI Login</title>
-    <link rel="stylesheet" href="login.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepAI Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css" />
 </head>
 <body>
+  <div class="login-container">
+    <form id="authForm" class="form-card2">
+      <h2>Log In</h2>
+    <p class="subtitle">Access your PrepAI dashboard</p>
+      <button type="button" class="google-btn" id="googleSignIn"><span aria-hidden="true">G</span> Continue with Google</button>
+      <div class="auth-divider"><span>or use email</span></div>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
 
-    <div class="login-container">
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 8 characters" required />
+      </div>
 
-        <form class="form-card2" id="authForm">
+      <button type="submit" class="secondary-btn">Login</button>
+    <p class="auth-status" id="authStatus" aria-live="polite"></p>
+    <p class="subtitle2">Don't have an account? <a href="../signup/signup.html">Sign up</a></p>
+    </form>
+  </div>
 
-            <h2>
-                Your Personalized AI Placement Copilot is waiting.
-            </h2>
-
-            <p class="subtitle">
-                Log in to your account
-            </p>
-
-            <div class="input-group">
-
-                <label for="email">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="name@gmail.com"
-                    required
-                >
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="password">
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="••••••••"
-                    required
-                >
-
-            </div>
-
-            <button type="submit" class="secondary-btn">
-                Login
-            </button>
-
-            <p class="subtitle2">
-
-                Don't have an account?
-
-                <a href="../signup.html">
-                    Signup
-                </a>
-
-            </p>
-
-        </form>
-
-    </div>
-
-    <script src="../js/auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="../common/firebase-config.js"></script>
+  <script src="../common/firebase-init.js"></script>
+  <script src="../common/auth.js"></script>
 </body>
 </html>

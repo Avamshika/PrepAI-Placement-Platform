@@ -47,8 +47,21 @@ function updateStats() {
 }
 
 document.getElementById("saveBtn")?.addEventListener("click", () => {
-    let currentStreak = Number(streak?.textContent || 1);
-    currentStreak++;
+    let practiceDates;
+    try {
+        practiceDates = new Set(JSON.parse(localStorage.getItem("dsaPracticeDates") || "[]"));
+    } catch {
+        practiceDates = new Set();
+    }
+    practiceDates.add(new Date().toISOString().slice(0, 10));
+    localStorage.setItem("dsaPracticeDates", JSON.stringify([...practiceDates]));
+    let currentDate = new Date();
+    if (!practiceDates.has(currentDate.toISOString().slice(0, 10))) currentDate.setUTCDate(currentDate.getUTCDate() - 1);
+    let currentStreak = 0;
+    while (practiceDates.has(currentDate.toISOString().slice(0, 10))) {
+        currentStreak++;
+        currentDate.setUTCDate(currentDate.getUTCDate() - 1);
+    }
 
     const topicData = {};
     topics.forEach((topic) => {
@@ -69,7 +82,9 @@ document.getElementById("saveBtn")?.addEventListener("click", () => {
     localStorage.setItem("dsaProgress", JSON.stringify(data));
     if (streak) streak.textContent = currentStreak;
     updateStats();
-    alert("Progress Saved!");
+    if (streak) streak.textContent = currentStreak;
+    const status = document.getElementById("saveStatus");
+    if (status) status.textContent = "Progress saved in this browser.";
 });
 
 easy?.addEventListener("input", updateStats);
