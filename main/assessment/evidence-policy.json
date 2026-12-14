@@ -1,0 +1,7 @@
+{
+  "policyId": "prepai.topic-evidence",
+  "version": "1.0.0",
+  "status": "UNCONFIGURED",
+  "states": ["INSUFFICIENT_EVIDENCE", "LIMITED_EVIDENCE", "EMERGING", "CONSISTENT"],
+  "thresholds": null
+}

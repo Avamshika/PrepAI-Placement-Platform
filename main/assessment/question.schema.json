@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prepai:schema:assessment-question:1.0.0",
+  "title": "PrepAI assessment question content contract",
+  "description": "Public prompt and review metadata only. Answer keys and validator implementations belong in a trusted server-side store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "questionId", "version", "moduleId", "topicId", "questionType", "difficulty",
+    "prompt", "responseFormat", "expectedTimeSeconds", "prerequisiteIds", "variantFamilyId",
+    "explanation", "workedExampleRefs", "resourceRefs", "applicability", "source", "license", "status",
+    "review", "publicationStatus", "scoring"
+  ],
+  "properties": {
+    "questionId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{2,127}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "moduleId": { "type": "string", "minLength": 1 },
+    "topicId": { "type": "string", "minLength": 1 },
+    "questionType": { "enum": ["SINGLE_CHOICE", "NUMERIC"] },
+    "difficulty": { "enum": ["EASY", "MEDIUM", "HARD"] },
+    "prompt": { "type": "string", "minLength": 1 },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "responseFormat": { "enum": ["OPTION_ID", "DECIMAL_STRING"] },
+    "expectedTimeSeconds": { "type": ["integer", "null"], "minimum": 1 },
+    "prerequisiteIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "variantFamilyId": { "type": "string", "minLength": 1 },
+    "explanation": { "type": "string", "minLength": 1 },
+    "workedExampleRefs": { "type": "array", "items": { "type": "string" } },
+    "resourceRefs": { "type": "array", "items": { "type": "string" } },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["academicStages", "branches", "roles"],
+      "properties": {
+        "academicStages": { "type": "array", "items": { "enum": ["FIRST_YEAR", "SECOND_YEAR", "THIRD_YEAR", "FINAL_YEAR"] } },
+        "branches": { "type": "array", "items": { "enum": ["CSE_IT", "ECE", "EEE", "MECHANICAL", "CIVIL", "CHEMICAL", "OTHER_ENGINEERING"] } },
+        "roles": { "type": "array", "items": { "enum": ["SOFTWARE_DEVELOPMENT", "CORE_ENGINEERING", "DATA_ANALYTICS", "UNSPECIFIED"] } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "citation", "url"],
+      "properties": {
+        "kind": { "enum": ["SYNTHETIC_TEST_ONLY", "ORIGINAL_AUTHORED", "EXTERNAL"] },
+        "citation": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "identifier"],
+      "properties": {
+        "status": { "enum": ["NOT_ASSESSED", "VERIFIED", "RESTRICTED", "UNKNOWN"] },
+        "identifier": { "type": ["string", "null"] }
+      }
+    },
+    "status": { "enum": ["DRAFT", "IN_REVIEW", "VALIDATED", "PUBLISHED", "RETIRED", "INVALIDATED"] },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewerId", "reviewDate"],
+      "properties": {
+        "status": { "enum": ["NOT_REVIEWED", "PENDING", "APPROVED", "REJECTED"] },
+        "reviewerId": { "type": ["string", "null"] },
+        "reviewDate": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "publicationStatus": { "enum": ["UNPUBLISHED", "PUBLISHED", "WITHDRAWN"] },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validatorId", "validatorVersion", "answerKeyRef"],
+      "properties": {
+        "validatorId": { "type": "string", "minLength": 1 },
+        "validatorVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+        "answerKeyRef": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "questionType": { "const": "SINGLE_CHOICE" } }, "required": ["questionType"] },
+      "then": { "properties": { "responseFormat": { "const": "OPTION_ID" }, "options": { "minItems": 2 } }, "required": ["options"] }
+    },
+    {
+      "if": { "properties": { "questionType": { "const": "NUMERIC" } }, "required": ["questionType"] },
+      "then": { "properties": { "responseFormat": { "const": "DECIMAL_STRING" } } }
+    }
+  ]
+}

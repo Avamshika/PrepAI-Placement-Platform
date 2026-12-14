@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prepai:schema:evidence-policy:1.0.0",
+  "title": "PrepAI versioned evidence policy interface",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policyId", "version", "status", "states", "thresholds"],
+  "properties": {
+    "policyId": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "status": { "enum": ["UNCONFIGURED", "ACTIVE", "RETIRED"] },
+    "states": {
+      "const": ["INSUFFICIENT_EVIDENCE", "LIMITED_EVIDENCE", "EMERGING", "CONSISTENT"]
+    },
+    "thresholds": {
+      "description": "Must remain null until content review and product approval define evidence requirements.",
+      "type": ["object", "null"]
+    }
+  }
+}

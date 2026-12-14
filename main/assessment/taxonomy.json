@@ -1,0 +1,30 @@
+{
+  "taxonomyVersion": "1.0.0",
+  "purpose": "Stable identifiers for currently specified assessment content. This file defines no question bank.",
+  "dimensions": {
+    "academicStages": ["FIRST_YEAR", "SECOND_YEAR", "THIRD_YEAR", "FINAL_YEAR"],
+    "branches": [
+      "CSE_IT", "ECE", "EEE", "MECHANICAL", "CIVIL", "CHEMICAL", "OTHER_ENGINEERING"
+    ],
+    "roles": ["SOFTWARE_DEVELOPMENT", "CORE_ENGINEERING", "DATA_ANALYTICS", "UNSPECIFIED"]
+  },
+  "modules": [
+    {
+      "id": "apt.quant.percentages",
+      "name": "Quantitative Aptitude — Percentages",
+      "releaseScope": "PILOT",
+      "topics": [
+        {
+          "id": "apt.quant.percent-change",
+          "name": "Percentage increase and decrease",
+          "prerequisiteIds": []
+        },
+        {
+          "id": "apt.quant.reverse-percentage",
+          "name": "Reverse-percentage problems",
+          "prerequisiteIds": ["apt.quant.percent-change"]
+        }
+      ]
+    }
+  ]
+}
