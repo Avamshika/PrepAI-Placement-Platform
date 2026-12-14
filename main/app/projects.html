@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="../common/design-tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="projects.css">
+  <title>Engineering Project Ideas | PrepAI</title>
+  <script src="app-shell.js" defer></script><script src="planner-engine.js" defer></script><script src="projects.js" defer></script>
+</head>
+<body>
+  <div id="appNavigation"></div>
+  <main class="projects-page">
+    <header class="projects-hero"><div><p class="project-eyebrow">Build evidence of your learning</p><h1>Choose a project that fits your path.</h1><p>These are project ideas, not completed student work. Filter by branch and academic stage; your selected goal, listed skills and self-reported project experience help order the suggestions.</p></div><a href="planner.html">Update preparation context →</a></header>
+    <section class="project-filters" aria-label="Project filters">
+      <label>Engineering branch<select id="projectBranch"><option value="">Use my profile</option><option>CSE / IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Other engineering branches</option></select></label>
+      <label>Academic year<select id="projectYear"><option value="">Use my profile</option><option value="1">First year</option><option value="2">Second year</option><option value="3">Third year</option><option value="4">Final year</option></select></label>
+      <p id="projectContext" aria-live="polite"></p>
+    </section>
+    <section class="project-results"><div class="project-results-heading"><h2>Suggested starting points</h2><span id="projectCount" aria-live="polite"></span></div><div id="projectList" class="project-grid" aria-live="polite"><p class="project-empty">Loading the pilot catalog…</p></div></section>
+  </main>
+</body></html>

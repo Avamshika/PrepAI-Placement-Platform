@@ -14,11 +14,16 @@ const articles = [
 const articleList = document.getElementById('articleList');
 const searchInput = document.getElementById('kbSearch');
 const savedKey = 'prepAISavedGuides';
+const guideChecklistKey = 'prepAIGuideChecklistV1';
 let activeTopic = 'All topics';
 let savedOnly = false;
 
 function getSaved() {
   try { return JSON.parse(localStorage.getItem(savedKey) || '[]'); } catch { return []; }
+}
+
+function getGuideChecklist() {
+  try { const value = JSON.parse(localStorage.getItem(guideChecklistKey) || '{}'); return value && typeof value === 'object' ? value : {}; } catch { return {}; }
 }
 
 function renderFilters() {
@@ -38,12 +43,16 @@ function renderFilters() {
 function renderArticles() {
   const query = searchInput.value.trim().toLowerCase();
   const saved = getSaved();
+  const checklist = getGuideChecklist();
   const matches = articles.filter((article) => {
     const matchesTopic = activeTopic === 'All topics' || article.topic === activeTopic;
     const matchesSearch = `${article.title} ${article.text} ${article.topic}`.toLowerCase().includes(query);
     return matchesTopic && matchesSearch && (!savedOnly || saved.includes(article.id));
   });
   articleList.replaceChildren();
+  const completedCount = articles.filter((article) => checklist[article.id] === 'completed').length;
+  const progress = document.getElementById('guideProgress');
+  if (progress) progress.textContent = `${completedCount} of ${articles.length} study guides marked complete. Completion tracks your activity, not mastery.`;
   if (!matches.length) {
     const empty = document.createElement('p'); empty.className = 'tool-empty'; empty.textContent = 'No guides match this search yet.'; articleList.append(empty); return;
   }
@@ -53,7 +62,15 @@ function renderArticles() {
     const topic = document.createElement('span'); topic.textContent = `${article.topic} · ${article.level} · ${article.read}`;
     const save = document.createElement('button'); save.className = 'kb-save'; save.type = 'button'; save.textContent = saved.includes(article.id) ? 'Saved' : 'Save'; save.setAttribute('aria-pressed', String(saved.includes(article.id)));
     save.addEventListener('click', () => { const next = getSaved(); const index = next.indexOf(article.id); if (index >= 0) next.splice(index, 1); else next.push(article.id); localStorage.setItem(savedKey, JSON.stringify(next)); renderArticles(); });
-    meta.append(topic, save);
+    const statusLabel = document.createElement('label'); statusLabel.className = 'kb-check-status';
+    const complete = document.createElement('input'); complete.type = 'checkbox'; complete.checked = checklist[article.id] === 'completed'; complete.setAttribute('aria-label', `Mark ${article.title} complete`);
+    complete.addEventListener('change', () => { const next = getGuideChecklist(); next[article.id] = complete.checked ? 'completed' : 'todo'; localStorage.setItem(guideChecklistKey, JSON.stringify(next)); renderArticles(); });
+    statusLabel.append(complete, document.createTextNode('Complete'));
+    const state = document.createElement('select'); state.setAttribute('aria-label', `Status for ${article.title}`);
+    [['todo','To do'],['in-progress','In progress'],['completed','Completed'],['skipped','Skipped'],['revision-due','Revision due']].forEach(([value,label]) => { const option=document.createElement('option'); option.value=value; option.textContent=label; state.append(option); });
+    state.value = checklist[article.id] || 'todo';
+    state.addEventListener('change', () => { const next=getGuideChecklist(); next[article.id]=state.value; localStorage.setItem(guideChecklistKey, JSON.stringify(next)); renderArticles(); });
+    meta.append(topic, save, statusLabel, state);
     const title = document.createElement('h3'); title.textContent = article.title;
     const text = document.createElement('p'); text.textContent = article.text;
     item.append(meta, title, text); articleList.append(item);

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="stylesheet" href="../common/design-tokens.css" />
+  <title>PrepAI Profile Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../details/details.css" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="app-shell.js" defer></script>
+</head>
+<body>
+  <div id="appNavigation"></div>
+  <main class="details-shell">
+    <section class="details-card">
+      <a class="back-link" href="../common/index.html">Back to Home</a>
+      <header class="details-header">
+        <p class="eyebrow">PrepAI Profile</p>
+        <h1>Tell us about your preparation journey</h1>
+        <p>These details help create a roadmap that fits your goals, current level, and available time.</p>
+      </header>
+
+      <form id="detailsForm" class="details-form">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="field-grid">
+            <label>Full name<input id="name" type="text" required /></label>
+            <label>College<input id="college" type="text" required /></label>
+            <label>Branch<input id="branch" type="text" required /></label>
+            <label>Current semester<input id="semester" type="number" min="1" max="12" required /></label>
+            <label>Graduation year<input id="graduationYear" type="number" min="2024" max="2100" required /></label>
+            <label>Target company<input id="targetCompany" type="text" placeholder="General" required /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Goals and time</legend>
+          <div class="field-grid">
+            <label>Primary goal
+              <select id="goal" required>
+                <option value="Placement">Placement</option>
+                <option value="Internship">Internship</option>
+                <option value="Both">Placement and Internship</option>
+              </select>
+            </label>
+            <label>Study hours per day<input id="studyHours" type="number" min="1" max="24" step="0.5" required /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Current preparation</legend>
+          <div class="field-grid">
+            <label>CGPA<input id="cgpa" type="number" min="0" max="10" step="0.01" required /></label>
+            <label>Projects completed<input id="projects" type="number" min="0" required /></label>
+            <label>Internships completed<input id="internships" type="number" min="0" required /></label>
+            <label>Coding score<input id="coding" type="number" min="0" max="100" required /></label>
+            <label>Aptitude score<input id="aptitude" type="number" min="0" max="100" required /></label>
+            <label>Communication score<input id="communication" type="number" min="0" max="100" required /></label>
+            <label>Mock interview score<input id="mock" type="number" min="0" max="100" required /></label>
+          </div>
+          <label class="skills-field">Skills
+            <input id="skillsInput" type="text" placeholder="JavaScript, Python, SQL" />
+            <span class="field-hint">Separate skills with commas.</span>
+          </label>
+        </fieldset>
+
+        <button class="save-button" type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+  <script src="../details/details.js"></script>
+</body>
+</html>

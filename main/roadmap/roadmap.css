@@ -190,6 +190,10 @@ header{
 .check-item {
     color:#cbd5e1;
 }
+.check-item { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; }
+.check-item label { display:flex; align-items:center; gap:8px; }
+.week-status { min-height:36px; max-width:150px; border:1px solid rgba(255,255,255,.3); border-radius:6px; padding:5px 7px; color:#fff; background:#102b18; }
+.week-status:disabled { opacity:.6; }
 
 .complete-btn {
     padding:10px 16px;

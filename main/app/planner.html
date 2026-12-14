@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="../common/design-tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="planner.css">
+  <title>Today's Preparation Plan | PrepAI</title>
+  <script src="app-shell.js" defer></script><script src="planner-engine.js" defer></script><script src="planner.js" defer></script>
+</head>
+<body>
+  <div id="appNavigation"></div>
+  <main class="plan-page">
+    <header class="plan-hero"><p class="plan-eyebrow">Your next steps</p><h1>A plan that starts with your context.</h1><p>This local plan draft uses your optional self-reports and saved activity. It does not measure mastery or make placement predictions.</p><span id="profileSummary" class="plan-context"></span></header>
+    <section class="plan-summary" aria-label="Checklist summary"><div><strong id="doneCount">0</strong><span>Completed</span></div><div><strong id="remainingCount">0</strong><span>Remaining</span></div><div class="plan-progress"><label for="planProgress">Today's checklist</label><progress id="planProgress" max="100" value="0"></progress><span id="progressLabel">0%</span></div></section>
+    <section class="plan-section"><div class="section-heading"><div><p class="plan-eyebrow">Generated from your profile</p><h2>What to do today</h2></div><a href="profile.html">Edit profile</a></div><div id="taskList" class="task-list" aria-live="polite"></div></section>
+    <section class="plan-section plan-history"><h2>Previous plan versions</h2><p>When your saved context or activity changes the draft, PrepAI keeps the previous version on this device.</p><div id="planHistory" aria-live="polite"></div></section>
+    <section id="planSettings" class="plan-section plan-settings"><div><p class="plan-eyebrow">Optional · update any time</p><h2>Preparation context</h2><p>Self-reports guide a draft suggestion only. Assessment evidence is currently unavailable.</p></div>
+      <form id="preferencesForm" class="preferences-grid">
+        <label>Engineering branch<select name="branch"><option value="">Choose branch</option><option>CSE / IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Other engineering branches</option></select></label>
+        <label>Academic year<select name="academicYear"><option value="">Choose year</option><option value="1">First year — Foundation Builder</option><option value="2">Second year — Skill Developer</option><option value="3">Third year — Placement Accelerator</option><option value="4">Final year — Placement Ready</option></select></label>
+        <label>Target role<select name="targetRole"><option value="">Choose a goal</option><option>Software development</option><option>Core engineering</option><option>Data and analytics</option><option>Still exploring</option></select></label>
+        <label>Placement timeline<select name="placementTimeline"><option value="">Not sure yet</option><option value="0-3 months">Within 3 months</option><option value="3-6 months">3–6 months</option><option value="6-12 months">6–12 months</option><option value="12+ months">More than 12 months</option></select></label>
+        <label>Daily study time<select name="dailyMinutes"><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></label>
+        <fieldset class="study-days"><legend>Preferred study days (optional)</legend><div class="study-days__options"><label><input type="checkbox" name="studyDays" value="1"> Mon</label><label><input type="checkbox" name="studyDays" value="2"> Tue</label><label><input type="checkbox" name="studyDays" value="3"> Wed</label><label><input type="checkbox" name="studyDays" value="4"> Thu</label><label><input type="checkbox" name="studyDays" value="5"> Fri</label><label><input type="checkbox" name="studyDays" value="6"> Sat</label><label><input type="checkbox" name="studyDays" value="0"> Sun</label></div></fieldset>
+        <label>DSA self-report<select name="dsa"><option value="unknown">Not sure yet</option><option value="beginner">Beginning</option><option value="developing">Developing</option><option value="comfortable">Comfortable</option></select></label>
+        <label>Aptitude self-report<select name="aptitude"><option value="unknown">Not sure yet</option><option value="beginner">Beginning</option><option value="developing">Developing</option><option value="comfortable">Comfortable</option></select></label>
+        <label>Core CS self-report<select name="coreCS"><option value="unknown">Not sure yet</option><option value="beginner">Beginning</option><option value="developing">Developing</option><option value="comfortable">Comfortable</option></select></label>
+        <label>Interview self-report<select name="interview"><option value="unknown">Not sure yet</option><option value="beginner">Beginning</option><option value="developing">Developing</option><option value="comfortable">Comfortable</option></select></label>
+        <button type="submit">Save my context</button><p id="preferencesStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body></html>

@@ -1,0 +1,14 @@
+:root {
+  --prep-ink: #17251f;
+  --prep-muted: #596a60;
+  --prep-paper: #f4f6f1;
+  --prep-surface: #fff;
+  --prep-border: #dce4dc;
+  --prep-brand: #176b4b;
+  --prep-brand-hover: #104733;
+  --prep-brand-soft: #e4f2e9;
+  --prep-font-body: 'DM Sans', sans-serif;
+  --prep-font-display: 'Newsreader', Georgia, serif;
+  --prep-radius: 6px;
+  --prep-content-width: 1120px;
+}

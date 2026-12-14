@@ -72,6 +72,9 @@ button { cursor: pointer; }
 .kb-article p { color: var(--muted); }
 .kb-article__meta { display: flex; justify-content: space-between; gap: 12px; color: var(--green); font-size: .78rem; font-weight: 700; }
 .kb-save { border: 0; color: var(--green); background: none; font-weight: 700; }
+.kb-check-status { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: .78rem; font-weight: 600; }
+.kb-check-status input { width: 17px; height: 17px; accent-color: var(--green); }
+.kb-article__meta select { max-width: 135px; min-height: 34px; border: 1px solid var(--line); border-radius: 4px; padding: 4px; color: var(--ink); background: #fff; }
 .quiz-option { display: block; width: 100%; margin: 8px 0; padding: 11px; border: 1px solid var(--line); border-radius: 5px; text-align: left; color: var(--ink); background: #fff; }
 .quiz-option:hover { border-color: var(--green); }
 .interview-shell { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; }

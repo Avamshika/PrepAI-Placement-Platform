@@ -53,5 +53,5 @@ detailsForm.addEventListener('submit', (event) => {
   };
 
   localStorage.setItem('prepAIUser', JSON.stringify(user));
-  window.location.href = '../common/index.html';
+  window.location.href = '../app/index.html';
 });

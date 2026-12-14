@@ -3,20 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Practice structured placement interviews and review immediate feedback in your browser.">
-  <title>Practice Interview | PrepAI</title>
-  <link rel="stylesheet" href="../tools/tool.css">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=../app/interview-studio.html">
+  <title>Interview Studio | PrepAI</title>
 </head>
-<body>
-  <header class="tool-topbar"><a class="tool-brand" href="../common/index.html">Prep<span>AI</span></a><nav aria-label="Main navigation"><a href="../roadmap/roadmap.html">Roadmap</a><a href="interview.html" aria-current="page">Interview</a><a href="../knowledge/knowledge.html">Study library</a></nav></header>
-  <main class="tool-main">
-    <div class="tool-heading"><div><p class="tool-eyebrow">Career tools / Practice room</p><h1>Think it through.<br>Say it clearly.</h1><p>Run a short interview practice, answer one prompt at a time, and get structured feedback on your response.</p></div><a class="tool-back" href="../common/index.html">← Home</a></div>
-    <section id="setup" class="tool-panel"><div class="tool-panel__body"><div class="tool-row"><div class="tool-field" style="flex:1"><label for="interviewType">Practice type</label><select id="interviewType"><option value="behavioral">Behavioral</option><option value="technical">Technical concepts</option><option value="mixed">Mixed placement round</option></select></div><div class="tool-field" style="flex:1"><label for="roleName">Role or target company</label><input id="roleName" type="text" maxlength="60" placeholder="e.g. Software Engineer"></div></div><button id="startInterview" class="tool-button" type="button">Start practice</button><span class="tool-hint">No microphone or recording. Your answers stay in this browser.</span></div></section>
-    <div id="interviewRoom" class="interview-shell" hidden>
-      <section class="tool-panel"><div class="tool-panel__head"><h2 id="roundTitle">Practice round</h2></div><div class="tool-panel__body"><div id="chatLog" class="chat-log" role="log" aria-live="polite"></div><form id="answerForm" class="chat-compose"><textarea id="answerText" aria-label="Your answer" maxlength="1800" placeholder="Type your answer. Use Enter to send or Shift+Enter for a new line."></textarea><button class="tool-button" type="submit">Send answer</button></form><p id="interviewStatus" class="tool-status" aria-live="polite"></p><div class="tool-row"><button id="finishInterview" class="tool-button tool-button--secondary" type="button">Finish and review</button><button id="restartInterview" class="tool-button tool-button--secondary" type="button">New round</button></div></div></section>
-      <aside class="tool-panel interview-aside"><h2>Round notes</h2><div class="interview-stat"><span>Questions</span><strong id="questionCount">0 / 5</strong></div><div class="interview-stat"><span>Answers</span><strong id="answerCount">0</strong></div><div id="feedbackPanel"><p class="tool-hint">After each answer, you’ll see a clarity checklist and one next step.</p></div></aside>
-    </div>
-  </main>
-  <script src="interview.js" defer></script>
-</body>
+<body><p>Interview Studio moved to <a href="../app/interview-studio.html">the student application</a>.</p><script>window.location.replace('../app/interview-studio.html' + window.location.search + window.location.hash);</script></body>
 </html>

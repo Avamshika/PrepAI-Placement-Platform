@@ -176,6 +176,8 @@ function openQuestion(questionId) {
       <label class="workspace-label" for="questionNotes">Notes and approach</label>
       <textarea id="questionNotes" class="practice-notes" placeholder="Add an algorithm outline, complexity, edge cases, or a reminder for next time.">${escapeHtml(draft.notes || '')}</textarea>
       <div class="workspace-actions"><button id="saveDraft" class="tool-button tool-button--secondary" type="button">Save draft</button><button id="markSolved" class="tool-button" type="button">${savedState.solved ? 'Mark as not solved' : 'Mark solved'}</button></div>
+      <label class="workspace-label" for="questionChecklistStatus">Checklist status <select id="questionChecklistStatus" aria-label="Question checklist status"><option value="todo" ${(savedState.prepStatus || (savedState.solved ? 'completed' : 'todo')) === 'todo' ? 'selected' : ''}>To do</option><option value="in-progress" ${savedState.prepStatus === 'in-progress' ? 'selected' : ''}>In progress</option><option value="completed" ${(savedState.prepStatus || (savedState.solved ? 'completed' : 'todo')) === 'completed' ? 'selected' : ''}>Completed</option><option value="skipped" ${savedState.prepStatus === 'skipped' ? 'selected' : ''}>Skipped</option><option value="revision-due" ${savedState.prepStatus === 'revision-due' ? 'selected' : ''}>Revision due</option></select></label>
+      <p class="tool-hint">Checklist status is separate from solved tracking and is not a mastery score.</p>
       <div class="workspace-label" for="platformChoice"><span>Optional external practice</span><select id="platformChoice" class="platform-select" aria-label="Choose an optional practice platform"><option value="local" ${platform === 'local' ? 'selected' : ''}>Stay in PrepAI</option><option value="leetcode" ${platform === 'leetcode' ? 'selected' : ''}>LeetCode</option><option value="codeforces" ${platform === 'codeforces' ? 'selected' : ''}>Codeforces</option></select></div>
       <div class="workspace-actions"><a id="externalPractice" class="tool-button tool-button--secondary" href="#" target="_blank" rel="noreferrer" ${platform === 'local' ? 'hidden' : ''}>Open this question on selected site</a></div>
       <p class="platform-explainer">You choose whether to leave this page. Drafts and notes stay here. JavaScript and Python run locally; use an optional external judge for test cases or other languages.</p>
@@ -188,6 +190,7 @@ function openQuestion(questionId) {
   document.getElementById('languageSelect').addEventListener('change', saveDraftQuietly);
   document.getElementById('saveDraft').addEventListener('click', () => { saveDraft(); setStatus('Draft saved in this browser.'); });
   document.getElementById('markSolved').addEventListener('click', toggleSolved);
+  document.getElementById('questionChecklistStatus').addEventListener('change', saveQuestionChecklistStatus);
   document.getElementById('platformChoice').addEventListener('change', updatePlatformLink);
   document.getElementById('runCode').addEventListener('click', runCodeDraft);
   document.getElementById('languageSelect').addEventListener('change', updateRunnerAvailability);
@@ -366,6 +369,17 @@ function toggleSolved() {
   renderQuestions();
   openQuestion(selectedQuestion.id);
   setStatus(state[selectedQuestion.id].solved ? 'Marked solved. You can change this status any time.' : 'Marked as not solved.');
+}
+
+function saveQuestionChecklistStatus(event) {
+  if (!selectedQuestion) return;
+  const state = questionState();
+  const current = state[selectedQuestion.id] || {};
+  state[selectedQuestion.id] = { ...current, prepStatus: event.currentTarget.value, prepStatusUpdatedAt: new Date().toISOString() };
+  localStorage.setItem(stateStorageKey, JSON.stringify(state));
+  renderQuestions();
+  openQuestion(selectedQuestion.id);
+  setStatus('Checklist status saved in this browser. It does not change solved status or mastery.');
 }
 
 function syncProgressTracker(state) {

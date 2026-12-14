@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# App documents carry noindex metadata. They are not protected by this file;
+# authentication and Firestore access rules will be implemented in Phase 2.

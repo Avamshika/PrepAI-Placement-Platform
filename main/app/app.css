@@ -1,0 +1,32 @@
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 64px;
+  padding: 10px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--prep-border);
+  color: var(--prep-ink);
+  background: var(--prep-surface);
+  font: 14px/1.4 var(--prep-font-body);
+}
+.app-brand { flex: 0 0 auto; font-size: 1.08rem; font-weight: 700; text-decoration: none; }
+.app-brand span { color: var(--prep-brand); }
+.app-topbar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; }
+.app-topbar nav a { color: var(--prep-muted); text-decoration: none; }
+.app-topbar nav a:hover, .app-topbar nav a[aria-current="page"] { color: var(--prep-brand); }
+.app-topbar nav a:focus-visible, .app-brand:focus-visible { outline: 3px solid var(--prep-brand); outline-offset: 3px; }
+.app-topbar .public-site-link { padding-left: 14px; border-left: 1px solid var(--prep-border); }
+.app-dashboard { width: min(var(--prep-content-width), calc(100% - 36px)); margin: 48px auto; color: var(--prep-ink); font: 15px/1.55 var(--prep-font-body); }
+.app-dashboard h1 { margin: 0; font: 600 clamp(2rem, 5vw, 3rem)/1.1 var(--prep-font-display); }
+.app-dashboard > p { max-width: 650px; color: var(--prep-muted); }
+.app-dashboard__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 28px; }
+.app-dashboard__links a { min-height: 110px; padding: 18px; border: 1px solid var(--prep-border); border-radius: var(--prep-radius); color: var(--prep-ink); background: var(--prep-surface); text-decoration: none; }
+.app-dashboard__links a:hover { border-color: var(--prep-brand); }
+.app-dashboard__links strong { display: block; margin-bottom: 6px; color: var(--prep-brand); }
+@media (max-width: 760px) {
+  .app-topbar { align-items: flex-start; flex-direction: column; }
+  .app-topbar nav { justify-content: flex-start; }
+  .app-topbar .public-site-link { padding-left: 0; border-left: 0; }
+  .app-dashboard { width: min(100% - 24px, var(--prep-content-width)); margin: 30px auto; }
+}

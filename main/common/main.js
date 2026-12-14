@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const hasSession = Boolean(localStorage.getItem('prepAIUser') || localStorage.getItem('prepAIAuth'));
+  const hasSession = Boolean(localStorage.getItem('prepAIAuth'));
 
   if (hasSession) {
     document.querySelectorAll('a[href*="/login/"], a[href*="/signup/"]').forEach((link) => {
@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('logoutButton')?.addEventListener('click', () => {
     const clearSession = () => {
-      localStorage.removeItem('prepAIUser');
       localStorage.removeItem('prepAIAuth');
       window.location.reload();
     };
@@ -45,7 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const faqItems = document.querySelectorAll('.faq-item');
 
   const toggleMenu = () => {
-    navMenu?.classList.toggle('active');
+    const isOpen = navMenu?.classList.toggle('active');
+    mobileToggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
   };
 
   mobileToggle?.addEventListener('click', toggleMenu);
@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.nav-link').forEach((link) => {
     link.addEventListener('click', () => {
       navMenu?.classList.remove('active');
+      mobileToggle?.setAttribute('aria-expanded', 'false');
     });
   });
 

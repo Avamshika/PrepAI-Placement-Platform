@@ -392,18 +392,9 @@ function renderRoadmap(weeks) {
                 </ul>
 
                 <div class="checklist">
-                    <label class="check-item">
-                        <input type="checkbox" class="week-check" data-field="topicCompleted" data-week-index="${index}" ${weekState.topicCompleted ? "checked" : ""}>
-                        Topic completed
-                    </label>
-                    <label class="check-item">
-                        <input type="checkbox" class="week-check" data-field="dsaCompleted" data-week-index="${index}" ${weekState.dsaCompleted ? "checked" : ""}>
-                        DSA completed
-                    </label>
-                    <label class="check-item">
-                        <input type="checkbox" class="week-check" data-field="aptitudeCompleted" data-week-index="${index}" ${weekState.aptitudeCompleted ? "checked" : ""}>
-                        Aptitude completed
-                    </label>
+                    ${renderWeekChecklistItem("topicCompleted", "Topic completed", index, weekState, isUnlocked)}
+                    ${renderWeekChecklistItem("dsaCompleted", "DSA completed", index, weekState, isUnlocked)}
+                    ${renderWeekChecklistItem("aptitudeCompleted", "Aptitude completed", index, weekState, isUnlocked)}
                 </div>
 
                 <button class="complete-btn" data-week-index="${index}" ${buttonDisabled ? "disabled" : ""}>${buttonLabel}</button>
@@ -421,6 +412,10 @@ function attachWeekListeners() {
         checkbox.addEventListener("change", handleProgressToggle);
     });
 
+    document.querySelectorAll(".week-status").forEach((select) => {
+        select.addEventListener("change", handleStatusChange);
+    });
+
     document.querySelectorAll(".complete-btn").forEach((button) => {
         button.addEventListener("click", () => {
             const weekIndex = Number(button.dataset.weekIndex);
@@ -434,11 +429,17 @@ function handleProgressToggle(event) {
     const weekIndex = Number(checkbox.dataset.weekIndex);
     const field = checkbox.dataset.field;
 
+    if (!isRoadmapWeekUnlocked(weekIndex)) {
+        renderRoadmap(roadmapWeeks);
+        return;
+    }
+
     if (!progressState[weekIndex]) {
         progressState[weekIndex] = createWeekState();
     }
 
     progressState[weekIndex][field] = checkbox.checked;
+    progressState[weekIndex][`${field}Status`] = checkbox.checked ? "completed" : "todo";
 
     if (progressState[weekIndex].topicCompleted && progressState[weekIndex].dsaCompleted && progressState[weekIndex].aptitudeCompleted) {
         progressState[weekIndex].weekCompleted = true;
@@ -449,7 +450,28 @@ function handleProgressToggle(event) {
     renderRoadmap(roadmapWeeks);
 }
 
+function handleStatusChange(event) {
+    const select = event.currentTarget;
+    const weekIndex = Number(select.dataset.weekIndex);
+    const field = select.dataset.field;
+    if (!isRoadmapWeekUnlocked(weekIndex)) return;
+    if (!progressState[weekIndex]) progressState[weekIndex] = createWeekState();
+    progressState[weekIndex][`${field}Status`] = select.value;
+    progressState[weekIndex][field] = select.value === "completed";
+    progressState[weekIndex].weekCompleted = ["topicCompleted", "dsaCompleted", "aptitudeCompleted"].every((key) => progressState[weekIndex][key]);
+    renderRoadmap(roadmapWeeks);
+}
+
+function renderWeekChecklistItem(field, label, index, weekState, isUnlocked) {
+    const statusField = `${field}Status`;
+    const currentStatus = weekState[statusField] || (weekState[field] ? "completed" : "todo");
+    const options = [["todo", "To do"], ["in-progress", "In progress"], ["completed", "Completed"], ["skipped", "Skipped"], ["revision-due", "Revision due"]];
+    const selectOptions = options.map(([value, text]) => `<option value="${value}" ${currentStatus === value ? "selected" : ""}>${text}</option>`).join("");
+    return `<div class="check-item"><label><input type="checkbox" class="week-check" data-field="${field}" data-week-index="${index}" ${weekState[field] ? "checked" : ""} ${!isUnlocked ? "disabled" : ""}>${label}</label><select class="week-status" data-field="${field}" data-week-index="${index}" aria-label="${label} status" ${!isUnlocked ? "disabled" : ""}>${selectOptions}</select></div>`;
+}
+
 function markWeekCompleted(weekIndex) {
+    if (!isRoadmapWeekUnlocked(weekIndex)) return;
     if (!progressState[weekIndex]) {
         progressState[weekIndex] = createWeekState();
     }
@@ -457,9 +479,16 @@ function markWeekCompleted(weekIndex) {
     progressState[weekIndex].topicCompleted = true;
     progressState[weekIndex].dsaCompleted = true;
     progressState[weekIndex].aptitudeCompleted = true;
+    progressState[weekIndex].topicCompletedStatus = "completed";
+    progressState[weekIndex].dsaCompletedStatus = "completed";
+    progressState[weekIndex].aptitudeCompletedStatus = "completed";
     progressState[weekIndex].weekCompleted = true;
 
     renderRoadmap(roadmapWeeks);
+}
+
+function isRoadmapWeekUnlocked(weekIndex) {
+    return weekIndex === 0 || Boolean(progressState[weekIndex - 1]?.weekCompleted);
 }
 
 function buildSummary(weeks) {
@@ -502,6 +531,9 @@ function createWeekState() {
         topicCompleted: false,
         dsaCompleted: false,
         aptitudeCompleted: false,
+        topicCompletedStatus: "todo",
+        dsaCompletedStatus: "todo",
+        aptitudeCompletedStatus: "todo",
         weekCompleted: false
     };
 }
@@ -577,7 +609,7 @@ function createFallbackWeeks(profile) {
 
         return {
             title: isLastWeek ? "Review and interview readiness" : focus,
-            topics: [...new Set([focus, secondary, `${profile.targetCompany} hiring-pattern practice`])],
+            topics: [...new Set([focus, secondary, `${profile.targetCompany} goal-focused review`])],
             leetcodeCount: Math.max(3, Math.round(hours * (profile.skillLevel === "Beginner" ? 1 : 1.5))),
             smartInterviewsProblems: profile.goal === "Internship" ? 4 : 3,
             practiceTime: `${hours} hrs/day`,
@@ -593,7 +625,7 @@ function getQuestionTopicFilter(topic) {
 }
 
 function loadDailyPractice() {
-    Promise.all(["coding_questions.json", "additional_questions.json"].map((file) => fetch(file).then((response) => {
+    Promise.all(["../roadmap/coding_questions.json", "../roadmap/additional_questions.json"].map((file) => fetch(file).then((response) => {
         if (!response.ok) throw new Error("Question catalog unavailable");
         return response.json();
     })))

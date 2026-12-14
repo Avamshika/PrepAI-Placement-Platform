@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="../common/design-tokens.css">
+  <meta name="description" content="Compare your resume with a job description and get a practical ATS readability report.">
+  <title>Resume Studio | PrepAI</title>
+  <link rel="stylesheet" href="../tools/tool.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="app-shell.js" defer></script>
+</head>
+<body>
+  <div id="appNavigation"></div>
+  <main class="tool-main">
+    <div class="tool-heading"><div><p class="tool-eyebrow">Career tools / Resume</p><h1>Make your experience<br>easy to find.</h1><p>Compare resume text with a target role. Get a transparent keyword and readability report you can act on.</p></div><a class="tool-back" href="../common/index.html">← Home</a></div>
+    <div class="tool-layout">
+      <section class="tool-panel"><div class="tool-panel__head"><h2>Resume and role</h2></div><div class="tool-panel__body">
+        <div class="tool-field"><label for="resumeFile">Upload resume (TXT, PDF, DOCX)</label><input id="resumeFile" type="file" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span class="tool-hint">Files are read in this browser and are not uploaded.</span></div>
+        <div class="tool-field"><label for="resumeText">Resume text</label><textarea id="resumeText" placeholder="Paste the words from your resume here: contact details, education, skills, projects, experience, and achievements."></textarea><span class="tool-hint">Tip: copy all text from your current resume, including section headings and bullet points. Keep real dates, tools, and measurable results.</span></div>
+        <div class="tool-field"><label for="jobText">Target job description</label><textarea id="jobText" placeholder="Paste the full job posting here, especially responsibilities, required qualifications, and technical skills."></textarea><span class="tool-hint">The comparison works best with the actual role description, not just a job title.</span></div>
+        <button id="analyzeResume" class="tool-button" type="button">Analyze resume against this role</button><p class="tool-status" id="resumeStatus" aria-live="polite"></p>
+      </div></section>
+      <section id="resumeResults" class="tool-panel tool-results" hidden aria-live="polite"><div class="tool-panel__head"><h2>Your match report</h2></div><div class="tool-panel__body"><div class="tool-score"><strong id="resumeScore">0%</strong><div><b>Keyword coverage</b><p id="resumeScoreNote"></p></div></div><h3>Found in your resume</h3><div id="matchedTerms" class="tool-chip-list"></div><h3>Consider adding evidence for</h3><div id="missingTerms" class="tool-chip-list"></div><hr class="tool-divider"><h3>Readability checks</h3><ul id="resumeAdvice" class="tool-list"></ul><div class="tool-row"><button id="downloadReport" class="tool-button tool-button--secondary" type="button">Download report</button></div></div></section>
+    </div>
+    <p class="tool-hint">This is a local heuristic, not an employer ATS or a guarantee of interview selection. Never add skills or results you cannot support.</p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+  <script src="../resume/resume.js" defer></script>
+</body>
+</html>

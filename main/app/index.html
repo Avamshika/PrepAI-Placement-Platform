@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="../common/design-tokens.css">
+  <title>Student Dashboard | PrepAI</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="app-shell.js" defer></script>
+  <script src="planner-engine.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div id="appNavigation"></div>
+  <main class="app-dashboard">
+    <section class="dashboard-hero">
+      <div><p class="app-eyebrow">Student application</p><h1>Your next step, with a reason.</h1><p>Your plan draft responds to your branch, academic stage, goals and self-reported preparation context. It will say when it does not have enough evidence.</p></div>
+      <a href="planner.html">Update my plan →</a>
+    </section>
+    <section class="dashboard-focus" aria-labelledby="nextTaskTitle"><div class="dashboard-focus__label">Suggested next</div><div id="dashboardNextTask" aria-live="polite"><p>Loading your plan…</p></div></section>
+    <section class="dashboard-insights" aria-label="Preparation snapshot"><article><strong id="dashboardDone">0</strong><span>Plan items completed</span></article><article><strong id="dashboardPending">0</strong><span>Items still open today</span></article><article class="dashboard-skills"><h2>Current evidence</h2><div id="dashboardEvidence"></div></article></section>
+    <section class="dashboard-tools"><h2>Preparation tools</h2>
+    <section class="app-dashboard__links" aria-label="Preparation tools">
+      <a href="profile.html"><strong>Profile</strong>Review your preparation details and goals.</a>
+      <a href="readiness.html"><strong>Placement readiness</strong>Review the current preparation rubric.</a>
+      <a href="roadmap.html"><strong>Roadmap</strong>Open your preparation plan and task progress.</a>
+      <a href="planner.html"><strong>Today's plan</strong>See suggested tasks and track checklist progress.</a>
+      <a href="projects.html"><strong>Project discovery</strong>Explore project ideas suited to your branch, year and goals.</a>
+      <a href="dsa-arena.html"><strong>DSA Arena</strong>Browse questions and work on local drafts.</a>
+      <a href="progress.html"><strong>Progress</strong>Review your DSA totals and streak.</a>
+      <a href="resume-analyzer.html"><strong>Resume Analyzer</strong>Compare resume text with a role description.</a>
+      <a href="interview-studio.html"><strong>Interview Studio</strong>Practice with the existing prompt checklist.</a>
+    </section>
+    </section>
+  </main>
+</body>
+</html>

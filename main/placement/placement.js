@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('placementForm');
   const resultCard = document.getElementById('resultCard');
   const chanceText = document.getElementById('chanceText');
-  const salaryText = document.getElementById('salaryText');
   const suggestionsList = document.getElementById('suggestionsList');
 
   if (!form) return;
@@ -43,8 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const studyHours = value('studyHours');
 
     const score = cgpa * 5 + coding * 0.25 + aptitude * 0.15 + projects * 3 + internships * 4 + certifications * 1.5 + communication * 0.2 + logical * 0.18 + mock * 0.22 + studyHours * 2 - backlogs * 8;
-    const chance = Math.min(96, Math.max(20, Math.round(score / 10)));
-    const salary = (8 + cgpa * 0.5 + internships * 0.7 + projects * 0.5 + coding * 0.02).toFixed(1);
+    const readiness = Math.min(96, Math.max(20, Math.round(score / 10)));
     const suggestions = [];
 
     if (coding < 70) suggestions.push('Practice DSA daily');
@@ -55,12 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (studyHours < 3) suggestions.push('Increase study hours');
     if (suggestions.length === 0) suggestions.push('Excellent profile! Keep practicing consistently.');
 
-    chanceText.textContent = `Profile readiness estimate: ${chance}%`;
-    salaryText.textContent = `Illustrative salary estimate: INR ${salary} LPA. Actual outcomes vary widely.`;
+    chanceText.textContent = `Preparation readiness score: ${readiness}/100`;
     suggestionsList.innerHTML = suggestions.map((item) => `<li>${item}</li>`).join('');
     resultCard.style.display = 'block';
 
-    localStorage.setItem('placementPrediction', JSON.stringify({ chance, salary, cgpa, internships, projects, coding, communication, aptitude, logical }));
+    localStorage.setItem('placementReadiness', JSON.stringify({ readiness, cgpa, internships, projects, coding, communication, aptitude, logical }));
 
     const chartCanvas = document.getElementById('radarChart');
     if (chartCanvas && window.Chart) {
