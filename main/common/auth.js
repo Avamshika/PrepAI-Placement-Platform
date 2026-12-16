@@ -131,29 +131,17 @@ googleSignIn?.addEventListener('click', async () => {
   }
 
   googleSignIn.disabled = true;
-  showAuthStatus('Redirecting to Google sign-in…');
+  showAuthStatus('Opening Google sign-in…');
 
   try {
     const provider = new window.firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
-    await auth.signInWithRedirect(provider);
+
+    const credential = await auth.signInWithPopup(provider);
+    saveSignedInUser(credential.user);
   } catch (error) {
     console.error('Google sign-in error:', error);
     showAuthStatus(getFirebaseErrorMessage(error));
     googleSignIn.disabled = false;
   }
 });
-
-if (auth) {
-  auth.getRedirectResult()
-    .then((credential) => {
-      if (credential.user) {
-        saveSignedInUser(credential.user);
-      }
-    })
-    .catch((error) => {
-      console.error('Google redirect error:', error);
-      showAuthStatus(getFirebaseErrorMessage(error));
-      if (googleSignIn) googleSignIn.disabled = false;
-    });
-}
