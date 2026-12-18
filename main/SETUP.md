@@ -1,4 +1,4 @@
-# PrepAI setup
+# ZEVANTA setup
 
 ## Google and cloud authentication
 

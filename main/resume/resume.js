@@ -87,7 +87,7 @@ document.getElementById('analyzeResume').addEventListener('click', () => {
   showTerms(document.getElementById('missingTerms'), missing, '');
   const adviceList = document.getElementById('resumeAdvice');
   adviceList.replaceChildren(...advice.map((item) => { const li = document.createElement('li'); li.textContent = item; return li; }));
-  latestReport = `PrepAI resume comparison\nKeyword coverage: ${score}% (${matched.length}/${terms.length})\n\nMatched: ${matched.join(', ') || 'None'}\n\nConsider adding evidence for: ${missing.join(', ') || 'No gaps detected'}\n\nReadability checks:\n- ${advice.join('\n- ')}\n\nLocal heuristic only. Verify every statement and keyword before applying.`;
+  latestReport = `ZEVANTA resume comparison\nKeyword coverage: ${score}% (${matched.length}/${terms.length})\n\nMatched: ${matched.join(', ') || 'None'}\n\nConsider adding evidence for: ${missing.join(', ') || 'No gaps detected'}\n\nReadability checks:\n- ${advice.join('\n- ')}\n\nLocal heuristic only. Verify every statement and keyword before applying.`;
   document.getElementById('resumeResults').hidden = false;
   resumeStatus.textContent = 'Analysis complete. Your resume text stayed in this browser.';
 });
@@ -96,7 +96,7 @@ document.getElementById('downloadReport').addEventListener('click', () => {
   if (!latestReport) return;
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([latestReport], { type: 'text/plain' }));
-  link.download = 'prepai-resume-report.txt';
+  link.download = 'zevanta-resume-report.txt';
   link.click();
   URL.revokeObjectURL(link.href);
 });

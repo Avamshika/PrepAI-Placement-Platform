@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:prepai:schema:assessment-question:1.0.0",
-  "title": "PrepAI assessment question content contract",
+  "title": "ZEVANTA assessment question content contract",
   "description": "Public prompt and review metadata only. Answer keys and validator implementations belong in a trusted server-side store.",
   "type": "object",
   "additionalProperties": false,

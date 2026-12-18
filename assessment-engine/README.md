@@ -32,7 +32,7 @@ New question versions need stable IDs, topic references, variant-family metadata
 - Synthetic answers are test-only and must never be used for student results.
 - No session management, persistence, attempt history, timing, evidence aggregation, recommendations, authentication integration, or secure backend exists here.
 - Mastery/evidence thresholds are intentionally undefined; this phase creates no mastery labels.
-- The current PrepAI application and its localStorage behavior are unchanged.
+- The current ZEVANTA application and its localStorage behavior are unchanged.
 
 ## Tests
 

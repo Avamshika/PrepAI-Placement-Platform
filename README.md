@@ -1,10 +1,10 @@
-# 🚀 PrepAI — Your Personal Placement Coach
+# 🚀 ZEVANTA — Your Personal Placement Coach
 
 **Prepare smarter. Identify weaknesses. Build skills. Get placement-ready.**
 
-PrepAI is a web-based placement preparation platform designed to help engineering students from all branches and academic years prepare for internships and placements through structured learning, progress tracking, project recommendations and personalized study planning.
+ZEVANTA is a web-based placement preparation platform designed to help engineering students from all branches and academic years prepare for internships and placements through structured learning, progress tracking, project recommendations and personalized study planning.
 
-The goal is simple: instead of giving every student the same preparation roadmap, PrepAI aims to help each student understand what to learn next based on their academic background, skills, goals and learning progress.
+The goal is simple: instead of giving every student the same preparation roadmap, ZEVANTA aims to help each student understand what to learn next based on their academic background, skills, goals and learning progress.
 
 ---
 
@@ -69,9 +69,9 @@ Project information includes:
 
 ---
 
-## 🎯 Who Is PrepAI For?
+## 🎯 Who Is ZEVANTA For?
 
-PrepAI is designed for engineering students across all academic years.
+ZEVANTA is designed for engineering students across all academic years.
 
 | Academic Year | Preparation Journey |
 |---|---|
@@ -167,7 +167,7 @@ http://localhost:8000/
 
 ## 🧠 Personalization: Current Status
 
-PrepAI currently supports initial profile-based recommendations using:
+ZEVANTA currently supports initial profile-based recommendations using:
 - Academic year.
 - Engineering branch.
 - Target role.
@@ -220,11 +220,11 @@ Planned capabilities include:
 
 ## 🌟 Vision
 
-PrepAI aims to become more than a placement preparation website.
+ZEVANTA aims to become more than a placement preparation website.
 
 It aims to become a personal learning companion that understands where a student stands, identifies what needs improvement and guides them toward their career goals through a structured, adaptable learning journey.
 
-**Different students. Different strengths. Different roadmaps. One platform — PrepAI.**
+**Different students. Different strengths. Different roadmaps. One platform — ZEVANTA.**
 
 ---
 

@@ -4,7 +4,7 @@ if (appNavigation) {
   const nav = document.createElement('header');
   nav.className = 'app-topbar';
   nav.innerHTML = `
-    <a class="app-brand" href="index.html">Prep<span>AI</span></a>
+    <a class="app-brand" href="index.html">ZEVANTA</a>
     <nav aria-label="Student application">
       <a href="index.html">Dashboard</a>
       <a href="profile.html">Profile</a>

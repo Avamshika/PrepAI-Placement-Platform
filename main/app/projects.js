@@ -17,7 +17,7 @@
     $('projectContext').textContent = `${branch || 'Choose a branch'} · ${year ? `Year ${year}` : 'Choose an academic year'}${currentPreferences.targetRole ? ` · ${currentPreferences.targetRole}` : ''}. ${branch && ordered.length && !ordered.some((entry)=>entry.project.branches.includes(branch)) ? 'Showing a foundation-stage cross-branch idea because this pilot catalog has no branch-specific project at or before the selected stage.' : ''}`;
     $('projectCount').textContent = `${ordered.length} idea${ordered.length===1?'':'s'} in this pilot catalog`;
     const saved=state(), list=$('projectList'); list.replaceChildren();
-    if (!branch || !year) { $('projectCount').textContent=''; list.innerHTML='<p class="project-empty">Choose your engineering branch and academic year to see a matched project idea. PrepAI will not show the whole catalog as a generic recommendation.</p>'; return; }
+    if (!branch || !year) { $('projectCount').textContent=''; list.innerHTML='<p class="project-empty">Choose your engineering branch and academic year to see a matched project idea. ZEVANTA will not show the whole catalog as a generic recommendation.</p>'; return; }
     if (!ordered.length) { list.innerHTML='<p class="project-empty">The pilot catalog has no reviewed project idea for this branch and academic stage yet. Try the cross-branch ideas or update your profile.</p>'; return; }
     ordered.forEach(({project,reasons})=>{
       const article=document.createElement('article'); article.className='project-card';
@@ -41,7 +41,7 @@
         status.addEventListener('change',()=>{const next=state();next[id]=status.value;localStorage.setItem(KEY,JSON.stringify(next));render();});
         const li=document.createElement('li');li.append(label,status);milestoneList.append(li);
       }); details.append(milestoneList);
-      details.insertAdjacentHTML('beforeend',makeList('Expected deliverables',project.deliverables)+makeList('Possible extensions',project.extensions)+`<h4>GitHub portfolio guidance</h4><p>${esc(project.github)}</p><h4>Further reading</h4><ul>${project.sources.map((source)=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a></li>`).join('')}</ul><p class="project-disclaimer">Project milestones are planning checkboxes only. PrepAI does not claim this project has been built or assessed.</p>`);
+      details.insertAdjacentHTML('beforeend',makeList('Expected deliverables',project.deliverables)+makeList('Possible extensions',project.extensions)+`<h4>GitHub portfolio guidance</h4><p>${esc(project.github)}</p><h4>Further reading</h4><ul>${project.sources.map((source)=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a></li>`).join('')}</ul><p class="project-disclaimer">Project milestones are planning checkboxes only. ZEVANTA does not claim this project has been built or assessed.</p>`);
       article.append(title,tags,description,reason,details);list.append(article);
     });
   }
@@ -49,5 +49,5 @@
   $('projectYear').value=String(yearFromProfile() || '');
   function saveFilters(){preferences={...preferences,branch:$('projectBranch').value||null,academicYear:Number($('projectYear').value)||null,updatedAt:new Date().toISOString()};localStorage.setItem('prepAIPreferencesV1',JSON.stringify(preferences));render();}
   $('projectBranch').addEventListener('change',saveFilters);$('projectYear').addEventListener('change',saveFilters);
-  fetch('projects.json').then((response)=>{if(!response.ok)throw new Error('Project catalog could not be loaded.');return response.json();}).then((data)=>{catalog=data;render();}).catch(()=>{$('projectList').innerHTML='<p class="project-empty">The project catalog could not be loaded. Please refresh when served through the PrepAI site.</p>';});
+  fetch('projects.json').then((response)=>{if(!response.ok)throw new Error('Project catalog could not be loaded.');return response.json();}).then((data)=>{catalog=data;render();}).catch(()=>{$('projectList').innerHTML='<p class="project-empty">The project catalog could not be loaded. Please refresh when served through the ZEVANTA site.</p>';});
 })();

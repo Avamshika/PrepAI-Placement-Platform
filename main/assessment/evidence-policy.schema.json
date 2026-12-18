@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:prepai:schema:evidence-policy:1.0.0",
-  "title": "PrepAI versioned evidence policy interface",
+  "title": "ZEVANTA versioned evidence policy interface",
   "type": "object",
   "additionalProperties": false,
   "required": ["policyId", "version", "status", "states", "thresholds"],

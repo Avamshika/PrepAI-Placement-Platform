@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PrepAI - AI Placement Preparation Platform Stylesheet
+   ZEVANTA - AI Placement Preparation Platform Stylesheet
    Theme: Modern Dark AI SaaS with Glassmorphism & Neon Glow Accents
    ========================================================================== */
 
@@ -1899,7 +1899,7 @@ button, input, select, textarea {
     .cta-footer-info { flex-direction: column; gap: 12px; align-items: center; }
 }
 
-/* PrepAI study workspace */
+/* ZEVANTA study workspace */
 :root {
     color-scheme: light;
     --bg-dark: #f4f6f1;
