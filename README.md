@@ -101,7 +101,7 @@ The platform aims to adapt recommendations based on actual student progress rath
 ## 📂 Project Structure
 
 ```text
-PrepAI-Placement-Platform/
+ZEVANTA/
 │
 └── main/
     ├── index.html
@@ -142,13 +142,13 @@ PrepAI-Placement-Platform/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Avamshika/PrepAI-Placement-Platform.git
+git clone https://github.com/Avamshika/ZEVANTA.git
 ```
 
 2. Open the project directory:
 
 ```bash
-cd PrepAI-Placement-Platform/main
+cd ZEVANTA/main
 ```
 
 3. Start a local development server:
